@@ -439,7 +439,7 @@
         "wastewater treatment",
         "water treatment plant hardening"
       ],
-      "definition": "Expanding, hardening or relocating treatment works.",
+      "definition": "Expanding, hardening or relocating drinking water and wastewater treatment plants so they keep working through hazard events.",
       "category_id": "water",
       "subcategory_id": "water_treatment,_filtration,_and_distributed_treat",
       "ipcc_action_types": [
@@ -554,7 +554,7 @@
         "soft shoreline",
         "nature-based shoreline"
       ],
-      "definition": "A shoreline stabilised with vegetation, oyster reef or sand instead of hard structure.",
+      "definition": "A shoreline stabilized with vegetation, oyster reef or sand instead of hard structure.",
       "category_id": "nature",
       "subcategory_id": "shoreline_restoration_and_stabilization",
       "ipcc_action_types": [
@@ -594,7 +594,7 @@
         "mangrove planting",
         "mangrove protection"
       ],
-      "definition": "Protecting or replanting mangrove forest as coastal defence and habitat.",
+      "definition": "Protecting or replanting mangrove forest as coastal defense and habitat.",
       "category_id": "nature",
       "subcategory_id": "natural_coastal_protection_(reefs,_mangroves)",
       "ipcc_action_types": [
@@ -1604,7 +1604,7 @@
         "PACE financing",
         "revolving loan fund"
       ],
-      "definition": "Loan programmes that fund adaptation by households, firms or communities.",
+      "definition": "Loan programs that fund adaptation by households, firms or communities.",
       "category_id": "finance",
       "subcategory_id": "resilience_lending_and_incentives_programs_for_res",
       "ipcc_action_types": [
@@ -1715,7 +1715,7 @@
         "contingency planning",
         "DRR law"
       ],
-      "definition": "Institutional preparation for hazard events.",
+      "definition": "Plans, procedures and arrangements that governments and agencies prepare in advance so they can respond to hazard events.",
       "category_id": "governance_and_policy",
       "subcategory_id": "adaptation_planning_process",
       "ipcc_action_types": [
@@ -1758,7 +1758,7 @@
         "hazard maps",
         "wildfire risk mapping"
       ],
-      "definition": "Mapping hazard extent and probability other than flood and heat.",
+      "definition": "Mapping where hazards such as wildfire, landslide, erosion and sea-level rise can occur and how likely they are; flood and heat mapping are separate concepts.",
       "category_id": "planning_and_monitoring",
       "subcategory_id": "climate_analytics,_hazard_forecasting_and_weather_",
       "ipcc_action_types": [
@@ -2244,7 +2244,7 @@
         "Centralised cooling network",
         "Chilled water district network"
       ],
-      "definition": "A centralised plant and pipe network that produces chilled water and distributes it to multiple buildings for space cooling.",
+      "definition": "A centralized plant and pipe network that produces chilled water and distributes it to multiple buildings for space cooling.",
       "category_id": "buildings",
       "subcategory_id": "efficient_cooling_systems_(heat_pumps,_efficient_f",
       "ipcc_action_types": [
@@ -2287,7 +2287,7 @@
         "Continuity of operations planning",
         "Small business resilience programme"
       ],
-      "definition": "Plans, assessments and support that help businesses, organisations and essential services keep operating through hazard events and recover afterwards.",
+      "definition": "Plans, assessments and support that help businesses, organizations and essential services keep operating through hazard events and recover afterwards.",
       "category_id": "governance_and_policy",
       "subcategory_id": "adaptation_planning_process",
       "ipcc_action_types": [
@@ -2332,7 +2332,7 @@
         "Government staff risk communication training",
         "Practitioner resilience training"
       ],
-      "definition": "Training and knowledge programmes that build the skills of officials, practitioners and utility operators to plan and deliver climate adaptation.",
+      "definition": "Training and knowledge programs that build the skills of officials, practitioners and utility operators to plan and deliver climate adaptation.",
       "category_id": "communication_and_community",
       "subcategory_id": "commmunity_engagement_platforms_for_planning,_educ",
       "ipcc_action_types": [
@@ -2771,7 +2771,7 @@
         "Seismic retrofit of water pipelines",
         "Seismically resilient water pipelines"
       ],
-      "definition": "Replacing, modernising or strengthening water mains and distribution assets so the network withstands shocks and keeps delivering supply.",
+      "definition": "Replacing, modernizing or strengthening water mains and distribution assets so the network withstands shocks and keeps delivering supply.",
       "category_id": "water",
       "subcategory_id": "pipeline_rehabilitation,_subsurface_inspection_and",
       "ipcc_action_types": [
@@ -2918,7 +2918,7 @@
         "Disaster mental health services",
         "Post-disaster counselling"
       ],
-      "definition": "Psychological first aid, counselling and mental health services provided to people affected by a hazard event in its aftermath.",
+      "definition": "Psychological first aid, counseling and mental health services provided to people affected by a hazard event in its aftermath.",
       "category_id": "health",
       "subcategory_id": "emergency_response_equipment,_mobile_units,_shelte",
       "ipcc_action_types": [
@@ -2970,7 +2970,7 @@
         "Community care network",
         "Community mutual aid network"
       ],
-      "definition": "Resident-led networks of neighbours who check on, care for and share resources with one another before, during and after hazard events.",
+      "definition": "Resident-led networks of neighbors who check on, care for and share resources with one another before, during and after hazard events.",
       "category_id": "communication_and_community",
       "subcategory_id": "community_based_adaptation_cba",
       "ipcc_action_types": [
@@ -3003,7 +3003,7 @@
       "aliases": [
         "Decentralised sanitation"
       ],
-      "definition": "On-site or small-scale systems that treat or safely contain wastewater for a household, building or neighbourhood instead of relying on a central sewer network and plant.",
+      "definition": "On-site or small-scale systems that treat or safely contain wastewater for a household, building or neighborhood instead of relying on a central sewer network and plant.",
       "category_id": "water",
       "subcategory_id": "water_treatment,_filtration,_and_distributed_treat",
       "ipcc_action_types": [
@@ -3051,7 +3051,7 @@
       "id": "adaptation_decision_support_tool",
       "name": "Adaptation decision support tool",
       "aliases": [],
-      "definition": "A toolkit, GIS platform or software that helps planners analyse options and make adaptation decisions.",
+      "definition": "A toolkit, GIS platform or software that helps planners analyze options and make adaptation decisions.",
       "category_id": "planning_and_monitoring",
       "subcategory_id": "decision_support_for_climate_adaptation_planning_a",
       "ipcc_action_types": [
@@ -3094,7 +3094,7 @@
       "id": "climate_resilient_livestock_breeding",
       "name": "Climate-resilient livestock breeding",
       "aliases": [],
-      "definition": "Breeding programmes that select or supply livestock breeds tolerant of heat, drought and shifting disease pressure.",
+      "definition": "Breeding programs that select or supply livestock breeds tolerant of heat, drought and shifting disease pressure.",
       "category_id": "food",
       "subcategory_id": "climate-resilient_crop_traits_and_crop_protection",
       "ipcc_action_types": [
@@ -3168,7 +3168,7 @@
       "aliases": [
         "Grid automation and sectionalisation"
       ],
-      "definition": "Sensors, automated switches and control software that sectionalise the electricity network, isolate faults and reroute power so hazard-caused outages stay small and short.",
+      "definition": "Sensors, automated switches and control software that sectionalize the electricity network, isolate faults and reroute power so hazard-caused outages stay small and short.",
       "category_id": "energy",
       "subcategory_id": "grid_monitoring,_stability_and_outage_detection",
       "ipcc_action_types": [
@@ -3185,7 +3185,7 @@
         "Marina and port facility adaptation",
         "Port and harbour hardening"
       ],
-      "definition": "Raising, strengthening or redesigning docks, piers, berths, marinas and harbour facilities so they withstand surge, waves, storms and sea-level rise.",
+      "definition": "Raising, strengthening or redesigning docks, piers, berths, marinas and harbor facilities so they withstand surge, waves, storms and sea-level rise.",
       "category_id": "transportation",
       "subcategory_id": "hardening_of_roads,_bridges,_tunnels,_maritime_and",
       "ipcc_action_types": [
@@ -3375,7 +3375,7 @@
       "id": "channel_dredging",
       "name": "Channel dredging",
       "aliases": [],
-      "definition": "Removing accumulated sediment from river, canal or harbour channels to maintain flow capacity and navigable depth.",
+      "definition": "Removing accumulated sediment from river, canal or harbor channels to maintain flow capacity and navigable depth.",
       "category_id": "water",
       "subcategory_id": "stormwater_drainage_systems",
       "ipcc_action_types": [
@@ -3448,7 +3448,7 @@
       "id": "electricity_demand_response",
       "name": "Electricity demand response",
       "aliases": [],
-      "definition": "Programmes that reduce or shift electricity use at times of peak demand so the grid remains reliable during heat waves and other stress events.",
+      "definition": "Programs that reduce or shift electricity use at times of peak demand so the grid remains reliable during heat waves and other stress events.",
       "category_id": "energy",
       "subcategory_id": "virtual_power_plants,_distributed_energy_resource_",
       "ipcc_action_types": [
@@ -3658,7 +3658,7 @@
       "id": "public_safety_power_shutoff",
       "name": "Public safety power shutoff",
       "aliases": [],
-      "definition": "Pre-emptive de-energisation of power lines by a utility during high wildfire-risk weather to prevent ignitions.",
+      "definition": "Pre-emptive de-energization of power lines by a utility during high wildfire-risk weather to prevent ignitions.",
       "category_id": "energy",
       "subcategory_id": "energy_asset_and_distribution_grid_hardening",
       "ipcc_action_types": [
@@ -3805,7 +3805,7 @@
       "id": "adaptation_cost_benefit_analysis",
       "name": "Adaptation cost-benefit analysis",
       "aliases": [],
-      "definition": "Economic appraisal that compares the costs and avoided losses of adaptation options to prioritise investment.",
+      "definition": "Economic appraisal that compares the costs and avoided losses of adaptation options to prioritize investment.",
       "category_id": "planning_and_monitoring",
       "subcategory_id": "decision_support_for_climate_adaptation_planning_a",
       "ipcc_action_types": [
@@ -3947,7 +3947,7 @@
       "id": "community_volunteer_programme",
       "name": "Community volunteer programme",
       "aliases": [],
-      "definition": "Recruiting, organising and supporting resident volunteers who assist with preparedness, response and recovery tasks.",
+      "definition": "Recruiting, organizing and supporting resident volunteers who assist with preparedness, response and recovery tasks.",
       "category_id": "communication_and_community",
       "subcategory_id": "first_responder_and_public_safety_tech",
       "ipcc_action_types": [
@@ -3975,7 +3975,7 @@
       "id": "continuous_pressurised_water_supply",
       "name": "Continuous pressurised water supply",
       "aliases": [],
-      "definition": "Upgrading a piped water system from intermittent to continuous pressurised supply so households have reliable water during heat and drought.",
+      "definition": "Upgrading a piped water system from intermittent to continuous pressurized supply so households have reliable water during heat and drought.",
       "category_id": "water",
       "subcategory_id": "water_storage,_pumping_systems_and_pressure_manage",
       "ipcc_action_types": [
@@ -4177,7 +4177,7 @@
       "id": "flood_aware_navigation_application",
       "name": "Flood-aware navigation application",
       "aliases": [],
-      "definition": "A mobile or in-vehicle application that routes travellers around flooded or closed roads using real-time flood data.",
+      "definition": "A mobile or in-vehicle application that routes travelers around flooded or closed roads using real-time flood data.",
       "category_id": "transportation",
       "subcategory_id": "transportation_monitoring",
       "ipcc_action_types": [
@@ -4192,7 +4192,7 @@
       "id": "flood_responsive_traffic_management",
       "name": "Flood-responsive traffic management",
       "aliases": [],
-      "definition": "Closing, rerouting and signalling roads in real time when flooding is forecast or detected so traffic avoids inundated sections.",
+      "definition": "Closing, rerouting and signaling roads in real time when flooding is forecast or detected so traffic avoids inundated sections.",
       "category_id": "transportation",
       "subcategory_id": "traffic_management,_curb_management,_congestion_re",
       "ipcc_action_types": [
@@ -4364,7 +4364,7 @@
       "id": "household_savings_scheme",
       "name": "Household savings scheme",
       "aliases": [],
-      "definition": "Organised savings groups or accounts that help households build financial reserves to absorb climate shocks.",
+      "definition": "Organized savings groups or accounts that help households build financial reserves to absorb climate shocks.",
       "category_id": "finance",
       "subcategory_id": "adaptation_finance_mechanisms",
       "ipcc_action_types": [
@@ -4379,7 +4379,7 @@
       "id": "it_continuity_and_data_redundancy",
       "name": "IT continuity and data redundancy",
       "aliases": [],
-      "definition": "Redundant data centres, backups and continuity arrangements that keep digital services running through hazard events.",
+      "definition": "Redundant data centers, backups and continuity arrangements that keep digital services running through hazard events.",
       "category_id": "infrastructure",
       "subcategory_id": "climate-ready_manufacturing,_warehouses,_logistics",
       "ipcc_action_types": [
@@ -4393,7 +4393,7 @@
       "id": "indoor_moisture_and_mould_control",
       "name": "Indoor moisture and mould control",
       "aliases": [],
-      "definition": "Ventilation, dehumidification and remediation measures that prevent damp and mould in buildings affected by flooding, humidity or heat.",
+      "definition": "Ventilation, dehumidification and remediation measures that prevent damp and mold in buildings affected by flooding, humidity or heat.",
       "category_id": "buildings",
       "subcategory_id": "ventilation,_passive_cooling_and_air_filtration",
       "ipcc_action_types": [
@@ -4576,7 +4576,7 @@
       "id": "resilience_observatory",
       "name": "Resilience observatory",
       "aliases": [],
-      "definition": "A standing unit or platform that collects, analyses and publishes indicators on hazards, vulnerability and adaptation progress to inform decisions.",
+      "definition": "A standing unit or platform that collects, analyzes and publishes indicators on hazards, vulnerability and adaptation progress to inform decisions.",
       "category_id": "planning_and_monitoring",
       "subcategory_id": "decision_support_for_climate_adaptation_planning_a",
       "ipcc_action_types": [
@@ -4647,7 +4647,7 @@
       "id": "social_cohesion_programme",
       "name": "Social cohesion programme",
       "aliases": [],
-      "definition": "Activities that strengthen neighbourly ties and local networks so communities support each other during hazard events.",
+      "definition": "Activities that strengthen neighborly ties and local networks so communities support each other during hazard events.",
       "category_id": "communication_and_community",
       "subcategory_id": "community_based_adaptation_cba",
       "ipcc_action_types": [
