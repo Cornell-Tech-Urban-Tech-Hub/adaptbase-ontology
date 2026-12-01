@@ -1,10 +1,24 @@
 # Ontology Design Decisions Log
 
 **Project:** AdaptBase ontology  
-**Version:** 1.11  
-**Last Updated:** 2026-11-27
+**Version:** 1.11.1  
+**Last Updated:** 2026-11-30
 
 ---
+
+## Decision 65 — a concept's definition is the Solution's description (2026-11-30, v1.11.1)
+
+Decision 35 made `Solution.description` the class definition and said chunk extraction does not write it. adaptbase-core's extractor was shown the property anyway, filled it with a phrase from the passage, and promotion kept the first phrase on each shared node. On 2026-11-30 only 17 of the 193 descriptions on the 271 concept nodes were fair general definitions: "Urban forest and tree canopy" described a pocket forest, and "Sea wall" and "Bioswale" carried the same list of stormwater measures. adaptbase-core now copies each concept's `definition` from this list onto its node (`sync_concept_descriptions.py`, run `d1206df3`) and no longer shows the property to the extractor.
+
+So the `definition` in `solution-concepts.json` is public text: it is what a reader sees on a solution's page. Two consequences:
+
+1. Definitions are written in American English, the language of the consuming store's pages. 27 definitions change spelling only (programs, harbor, centers, organizations, neighborhood, defense, prioritize, analyze, and the like). Concept names and ids keep their spelling here; renaming them is a separate change.
+2. A definition says what the solution is, in general. Three that did not are reworded:
+   - `hazard_mapping` read as a scope note ("other than flood and heat"); it now says what is mapped and that flood and heat mapping are separate concepts.
+   - `disaster_preparedness_planning` ("Institutional preparation for hazard events") was too thin to tell a reader what it is.
+   - `water_treatment_upgrade` said "treatment works" without saying which; it now names drinking water and wastewater treatment plants.
+
+No type, property, edge or concept is added or removed.
 
 ## Decision 64 — did it happen: `Outcome.basis` (2026-11-24, v1.11)
 
