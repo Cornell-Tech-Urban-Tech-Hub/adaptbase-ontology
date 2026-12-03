@@ -38,6 +38,21 @@
   --chlorophyll-soft:  #D4E4D8;
   --slate-blue:        #2B3A55;  /* Night skyline */
 
+  /* --- Type colors: one per kind of thing, the same on every AdaptBase
+     site (search.adaptbase.us's --jur ... --other). The graph fills each
+     node, and the inspector and lists mark each type, in its group's color;
+     the type -> group table is in scripts/graph.js. --- */
+  --jur:               #2E7D4F;  /* Jurisdiction, Place */
+  --plan:              #E08A0B;  /* Plan, PlanningData */
+  --action:            #1E4DD8;  /* Action, CapitalProject */
+  --solution:          #7A4FB3;  /* Solution, Mechanism */
+  --hazard:            #E4002B;  /* Hazard, ExposureUnit, Vulnerability */
+  --outcome:           #1C7A73;  /* Outcome, Indicator, ResilienceGoal */
+  --actor:             #8F5500;  /* Stakeholder, Supplier */
+  --system:            #5B6C8F;  /* UrbanSystem */
+  --money:             #B5179E;  /* financing types */
+  --other:             #8A8F98;  /* Barrier, EnablingCondition, unknown */
+
   /* --- Semantic fg/bg --- */
   --fg-1:              var(--ink);
   --fg-2:              var(--ink-2);

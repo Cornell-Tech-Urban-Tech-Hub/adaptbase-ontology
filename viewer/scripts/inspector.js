@@ -67,7 +67,7 @@
             ${featured.map((f) => {
               const n = window.Graph.getNodeById(f.id);
               if (!n) return '';
-              const color = window.Graph.getClusterColor(n.cluster);
+              const color = window.Graph.getTypeColor(n.id);
               return `
                 <li data-featured="${f.id}">
                   <span class="dot" style="background:${color};"></span>
@@ -94,7 +94,7 @@
           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
         </button>
         <div class="kicker">
-          <span class="kind-dot" style="background:${opts.clusterColor}"></span>
+          <span class="kind-dot" style="background:${opts.dotColor}"></span>
           <span class="kind-label">${esc(opts.kind)}</span>
           ${opts.cluster ? `<span class="cluster">· ${esc(opts.cluster)}</span>` : ''}
         </div>
@@ -158,7 +158,7 @@
   }
 
   function showNode(n) {
-    const color = window.Graph.getClusterColor(n.cluster);
+    const color = window.Graph.getTypeColor(n.id);
     const links = window.Graph.getLinksForNode(n.id);
     const key = n.id;
     const counts = {
@@ -170,7 +170,7 @@
         ${renderHeader({
           kind: 'Entity type',
           cluster: n.cluster,
-          clusterColor: color,
+          dotColor: color,
           title: `<h2>${esc(n.label)}</h2>`,
         })}
         ${renderTabs('detail', counts)}
@@ -189,7 +189,7 @@
                   const out = l.source.id === n.id;
                   const other = out ? l.target : l.source;
                   if (!other) return '';
-                  const color = window.Graph.getClusterColor(other.cluster);
+                  const color = window.Graph.getTypeColor(other.id);
                   const srcLabel = out ? n.label : other.label;
                   const tgtLabel = out ? other.label : n.label;
                   const selfIsSrc = out;
@@ -240,8 +240,8 @@
   }
 
   function showEdge(l) {
-    const sourceColor = window.Graph.getClusterColor(l.source.cluster);
-    const targetColor = window.Graph.getClusterColor(l.target.cluster);
+    const sourceColor = window.Graph.getTypeColor(l.source.id);
+    const targetColor = window.Graph.getTypeColor(l.target.id);
     const key = `${l.id}:${l.source.id}:${l.target.id}`;
     const counts = {
       comments: null,
@@ -261,7 +261,7 @@
         ${renderHeader({
           kind: 'Relationship',
           cluster: l.id,
-          clusterColor: '#D7263D',
+          dotColor: '#D7263D',
           title,
         })}
         ${renderTabs('detail', counts)}
