@@ -280,7 +280,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     title.textContent = 'Entity Types';
     const nodes = [...currentGraphData.nodes].sort((a, b) => a.label.localeCompare(b.label));
     content.innerHTML = `<ul class="stat-list">${nodes.map(n => {
-      const color = window.Graph.getClusterColor(n.cluster);
+      const color = window.Graph.getTypeColor(n.id);
       return `<li class="stat-list-item" data-node-id="${escapeHtml(n.id)}">
         <span class="swatch" style="background:${color}"></span>
         <span class="stat-list-name">${escapeHtml(n.label)}</span>
@@ -747,7 +747,7 @@ document.addEventListener('DOMContentLoaded', async () => {
 
       results.innerHTML = list.map((r, i) => {
         if (r.kind === 'node') {
-          const color = window.Graph.getClusterColor(r.n.cluster);
+          const color = window.Graph.getTypeColor(r.n.id);
           return `<div class="result" data-idx="${i}" data-kind="node" data-id="${r.n.id}">
             <span class="swatch" style="background:${color}"></span>
             <span>${escapeHtml(r.n.label)}</span>

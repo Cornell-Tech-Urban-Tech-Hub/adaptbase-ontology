@@ -579,7 +579,7 @@ a.brand-title:hover { text-decoration: none; }
   flex-direction: column;
   align-items: stretch;
   gap: 3px;
-  width: 188px;
+  width: 212px;
   padding: 14px 16px;
 }
 .graph-legend h4 {
@@ -616,6 +616,39 @@ a.brand-title:hover { text-decoration: none; }
   width: 9px; height: 9px; border-radius: 50%;
   flex-shrink: 0;
   border: 1.5px solid transparent;
+}
+/* A cluster: a hollow ink ring, as its sector is drawn on the graph. */
+.legend-row .dot.ring {
+  background: transparent;
+  border-color: var(--fg-2);
+}
+/* The type color key, under the clusters: one swatch per color group. */
+.legend-types {
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 1px solid var(--border-hair);
+}
+.legend-types ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 6px;
+  display: grid;
+  grid-template-columns: auto auto;
+  justify-content: space-between;
+  gap: 5px 8px;
+}
+.legend-types li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--fg-2);
+  white-space: nowrap;
+  cursor: default;
+}
+.legend-types .dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  flex-shrink: 0;
 }
 .legend-row .count {
   font-family: var(--font-mono);
@@ -776,7 +809,7 @@ body.graph-fullscreen-open {
   .inspector-empty { height: auto; }
   .graph-toolbar { gap: var(--sp-2); padding: 10px 12px; }
   .graph-search { width: auto; flex: 1 1 auto; min-width: 0; max-width: none; }
-  .graph-legend { top: 70px; right: 12px; width: 178px; max-width: none; max-height: none; overflow: visible; }
+  .graph-legend { top: 70px; right: 12px; width: 212px; max-width: none; max-height: none; overflow: visible; }
   .graph-controls { gap: var(--sp-2); }
   .jacobs-float { left: 12px; bottom: 12px; width: clamp(94px, 16vw, 130px); }
 }

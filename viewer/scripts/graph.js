@@ -3,18 +3,92 @@
 // getNodeById, getEdgesForNode, etc.
 
 (function () {
-  // Cluster colors: the graph's flat node fills, the legend dots, and the
-  // inspector's kicker. 2026-10-08: nodes are drawn as flat discs in these
-  // colours, as search.adaptbase.us draws its graph (they were pale fills
-  // with a coloured outline). Solution keeps red — the deck's red now.
+  // Clusters: the five sectors around the Solution hub. 2026-12-03 (decision
+  // U13, option B): a cluster is shown by position and an ink ring around
+  // its sector, no longer by color, so that color can mean type. These
+  // colors survive only for getClusterColor, kept for callers outside this
+  // repository; the viewer itself does not draw them.
   const CLUSTER_COLORS = {
-    'Solution': '#D7263D',  // the deck's red
-    'Risk':     '#6B4C9A',  // purple
-    'Context':  '#2E7D4F',  // green
-    'Programs': '#1E4DD8',  // blue
-    'Finance':  '#6B6B6B',  // grey
-    'Outcomes': '#D4900A',  // amber
+    'Solution': '#D7263D',
+    'Risk':     '#6B4C9A',
+    'Context':  '#2E7D4F',
+    'Programs': '#1E4DD8',
+    'Finance':  '#6B6B6B',
+    'Outcomes': '#D4900A',
   };
+
+  // Type colors: one color per kind of thing, the same on every AdaptBase
+  // site (solution purple, hazard red, ...). The values are the site tokens
+  // --jur ... --other in styles/tokens.css, read from there when the page
+  // defines them; the hex here is the fallback. The type -> group table
+  // mirrors adaptbase-core packages/search/src/lib/taxonomy.ts (its "place"
+  // family is --jur, "risk" is --hazard, "barrier" is --other).
+  const TYPE_GROUPS = ['jur', 'plan', 'action', 'solution', 'hazard', 'outcome', 'actor', 'system', 'money', 'other'];
+  const TYPE_GROUP_FALLBACK = {
+    jur:      '#2E7D4F',
+    plan:     '#E08A0B',
+    action:   '#1E4DD8',
+    solution: '#7A4FB3',
+    hazard:   '#E4002B',
+    outcome:  '#1C7A73',
+    actor:    '#8F5500',
+    system:   '#5B6C8F',
+    money:    '#B5179E',
+    other:    '#8A8F98',
+  };
+  // The sites' own names for the groups (adaptbase-core ColorKey.astro).
+  const TYPE_GROUP_LABELS = {
+    jur: 'Place', plan: 'Plan', action: 'Action', solution: 'Solution',
+    hazard: 'Hazard', outcome: 'Outcome', actor: 'Organization',
+    system: 'Urban system', money: 'Money', other: 'Other',
+  };
+  const TYPE_GROUP_OF = {
+    Jurisdiction: 'jur',
+    Location: 'jur',            // pre-v0.5.0 name for Jurisdiction
+    Place: 'jur',
+    UrbanSystem: 'system',
+    Plan: 'plan',
+    PlanningData: 'plan',
+    Action: 'action',
+    CapitalProject: 'action',
+    Solution: 'solution',
+    Mechanism: 'solution',
+    Hazard: 'hazard',
+    ExposureUnit: 'hazard',
+    Vulnerability: 'hazard',
+    Barrier: 'other',
+    EnablingCondition: 'other',
+    Stakeholder: 'actor',
+    Supplier: 'actor',
+    GovernanceStructure: 'actor', // pre-v1.0 type, folded into Stakeholder
+    FinancialInstrument: 'money',
+    FinancingSource: 'money',   // <= v1.0
+    FundingStream: 'money',
+    FundingAllocation: 'money',
+    FundingTotal: 'money',
+    Outcome: 'outcome',
+    Indicator: 'outcome',
+    ResilienceGoal: 'outcome',
+  };
+  let typeGroupColors = null;
+  function groupColors() {
+    if (typeGroupColors) return typeGroupColors;
+    const css = getComputedStyle(document.documentElement);
+    typeGroupColors = {};
+    for (const g of TYPE_GROUPS) {
+      typeGroupColors[g] = css.getPropertyValue(`--${g}`).trim() || TYPE_GROUP_FALLBACK[g];
+    }
+    return typeGroupColors;
+  }
+  // A type not in the table is "other": a new ontology type should look
+  // unclassified rather than borrow another group's meaning.
+  function typeGroupOf(type) { return TYPE_GROUP_OF[type] || 'other'; }
+  // Accepts a type id ("Hazard") or a node ({ id: "Hazard", ... }).
+  function typeColorFor(type) {
+    const id = type && typeof type === 'object' ? type.id : type;
+    return groupColors()[typeGroupOf(id)];
+  }
+
   // Ink and the page ground, for the canvas (it cannot read CSS variables).
   const INK = '#111111';
   const PAPER_RGB = '255, 255, 255';
@@ -184,7 +258,7 @@
         }
       }
 
-      sectorBoundaries.push({ cluster, startAngle, endAngle, color: colorFor(cluster) });
+      sectorBoundaries.push({ cluster, startAngle, endAngle });
       cursor = endAngle + gapArc;
     }
   }
@@ -262,15 +336,16 @@
     const legend = document.getElementById('legend');
     if (legend) {
       // Clear any rows from a previous load
-      legend.querySelectorAll('.legend-row').forEach(r => r.remove());
+      legend.querySelectorAll('.legend-row, .legend-types').forEach(r => r.remove());
+      // Clusters: hollow ink rings, as the sectors are drawn.
       Object.keys(CLUSTER_COLORS).forEach(c => {
         if (!counts[c] || c === 'Solution') return;
         const row = document.createElement('div');
         row.className = 'legend-row';
         row.dataset.cluster = c;
-        const dotFill = CLUSTER_COLORS[c]; // flat, as the nodes are drawn
+        if (dimmed.has(c)) row.classList.add('off');
         row.innerHTML = `
-          <span class="dot" style="background:${dotFill}; border-color:${CLUSTER_COLORS[c]}"></span>
+          <span class="dot ring" aria-hidden="true"></span>
           <span>${c}</span>
           <span class="count">${counts[c]}</span>
         `;
@@ -281,6 +356,23 @@
         });
         legend.appendChild(row);
       });
+
+      // Types: one swatch per color group present in this version.
+      const members = {};
+      for (const n of nodes) (members[typeGroupOf(n.id)] ||= []).push(n.label || n.id);
+      const key = document.createElement('div');
+      key.className = 'legend-types';
+      key.innerHTML = `
+        <h4>Types</h4>
+        <ul>
+          ${TYPE_GROUPS.filter(g => members[g]).map(g => `
+            <li title="${members[g].sort().join(', ')}">
+              <span class="dot" style="background:${groupColors()[g]}" aria-hidden="true"></span>
+              <span>${TYPE_GROUP_LABELS[g]}</span>
+            </li>`).join('')}
+        </ul>
+      `;
+      legend.appendChild(key);
     }
   }
 
@@ -355,6 +447,12 @@
       maxY = Math.max(maxY, n.y + r + labelHeight);
     }
 
+    // Leave room for the cluster rings and their names (drawn out to
+    // CLUSTER_RING.labelRadius plus the label's width).
+    const ringPad = CLUSTER_RING.labelRadius + 40;
+    minX = Math.min(minX, -ringPad - 60); maxX = Math.max(maxX, ringPad + 60);
+    minY = Math.min(minY, -ringPad); maxY = Math.max(maxY, ringPad);
+
     const graphW = maxX - minX;
     const graphH = maxY - minY;
     const cx = (minX + maxX) / 2;
@@ -369,10 +467,15 @@
     const legendVisible = legend && getComputedStyle(legend).display !== 'none';
     const logoVisible = logo && getComputedStyle(logo).display !== 'none';
     const sideInset = legendVisible ? 48 : 28;
+    // The legend floats over the graph's right edge: keep the graph (and the
+    // Finance ring's name, which sits at 3 o'clock) clear of it.
+    const legendInset = legendVisible
+      ? canvas.getBoundingClientRect().right - legend.getBoundingClientRect().left + 16
+      : sideInset;
 
     const insets = {
       top: Math.min(H * 0.24, toolbarHeight + 24),
-      right: sideInset,
+      right: Math.max(sideInset, legendInset),
       bottom: logoVisible ? 52 : 32,
       left: sideInset,
     };
@@ -438,6 +541,40 @@
     return false;
   }
 
+  // The cluster ring: radius of the arc and of its label, in world units.
+  const CLUSTER_RING = {
+    radius: LAYOUT_CONFIG.outerRadius + 92,
+    labelRadius: LAYOUT_CONFIG.outerRadius + 116,
+  };
+
+  function drawClusterRing(sec, fade) {
+    const off = dimmed.has(sec.cluster);
+    const alpha = fade * (off ? 0.25 : 1);
+    ctx.save();
+    ctx.strokeStyle = `rgba(17,17,17,${0.5 * alpha})`;
+    ctx.lineWidth = 1.6;
+    ctx.beginPath();
+    ctx.arc(0, 0, CLUSTER_RING.radius, sec.startAngle + 0.02, sec.endAngle - 0.02);
+    ctx.stroke();
+    // End ticks, so each arc reads as a bracket around its sector.
+    for (const a of [sec.startAngle + 0.02, sec.endAngle - 0.02]) {
+      ctx.beginPath();
+      ctx.moveTo(Math.cos(a) * (CLUSTER_RING.radius - 9), Math.sin(a) * (CLUSTER_RING.radius - 9));
+      ctx.lineTo(Math.cos(a) * CLUSTER_RING.radius, Math.sin(a) * CLUSTER_RING.radius);
+      ctx.stroke();
+    }
+    // The name, outside the arc's midpoint, aligned away from the center.
+    const mid = (sec.startAngle + sec.endAngle) / 2;
+    const cx = Math.cos(mid), cy = Math.sin(mid);
+    ctx.font = `700 24px ${LABEL_FONT}`;
+    ctx.fillStyle = `rgba(17,17,17,${0.72 * alpha})`;
+    ctx.textAlign = cx > 0.35 ? 'left' : cx < -0.35 ? 'right' : 'center';
+    ctx.textBaseline = cy > 0.35 ? 'top' : cy < -0.35 ? 'bottom' : 'middle';
+    if ('letterSpacing' in ctx) ctx.letterSpacing = '2px';
+    ctx.fillText(sec.cluster.toUpperCase(), cx * CLUSTER_RING.labelRadius, cy * CLUSTER_RING.labelRadius);
+    ctx.restore();
+  }
+
   function draw() {
     if (!ctx) return;
     ctx.clearRect(0, 0, W, H);
@@ -446,20 +583,15 @@
     ctx.translate(transform.x, transform.y);
     ctx.scale(transform.k, transform.k);
 
-    // --- draw sector wedge fills and separators (fade out in focus mode) ---
+    // --- draw sector separators and cluster rings (fade out in focus mode) ---
+    // A cluster is shown by position: dashed ink separators between sectors
+    // and a thin ink arc outside each one, with the cluster's name. No fill
+    // color — color means type.
     const pieFade = 1 - focusProgress;
     if (pieFade > 0.01) {
       const sepRadius = LAYOUT_CONFIG.outerRadius + 80;
       for (const sec of sectorBoundaries) {
         ctx.save();
-        const c = sec.color;
-        const r = parseInt(c.slice(1,3),16), g = parseInt(c.slice(3,5),16), b = parseInt(c.slice(5,7),16);
-        ctx.fillStyle = `rgba(${r},${g},${b},${0.03 * pieFade})`;
-        ctx.beginPath();
-        ctx.moveTo(0, 0);
-        ctx.arc(0, 0, sepRadius, sec.startAngle, sec.endAngle);
-        ctx.closePath();
-        ctx.fill();
         ctx.strokeStyle = `rgba(17,17,17,${0.12 * pieFade})`;
         ctx.lineWidth = 0.8;
         ctx.setLineDash([6, 4]);
@@ -470,6 +602,7 @@
         ctx.setLineDash([]);
         ctx.restore();
       }
+      for (const sec of sectorBoundaries) drawClusterRing(sec, pieFade);
     }
 
     // --- draw links ---
@@ -633,7 +766,7 @@
       ctx.globalAlpha = 0.15;
     }
 
-    const color = colorFor(n.cluster);
+    const color = typeColorFor(n);
 
     // Outer ring: ink, marking the selection (and, lighter, the hover).
     if (isSel || isHov) {
@@ -644,7 +777,7 @@
       ctx.stroke();
     }
 
-    // A flat disc in the cluster colour (search.adaptbase.us's node style).
+    // A flat disc in the type's color (search.adaptbase.us's node style).
     ctx.fillStyle = color;
     ctx.beginPath();
     ctx.arc(n.x, n.y, r, 0, Math.PI * 2);
@@ -1296,6 +1429,8 @@
     getLinks: () => links,
     getLinksForNode: id => linksByNode[id] || [],
     getClusterColor: colorFor,
+    getTypeColor: typeColorFor,
+    getTypeGroup: typeGroupOf,
     layoutConfig: LAYOUT_CONFIG,
   };
 })();
