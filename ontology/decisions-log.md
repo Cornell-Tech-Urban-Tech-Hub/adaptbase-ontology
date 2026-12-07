@@ -6,6 +6,38 @@
 
 ---
 
+## Decision 66 (proposed, not taken) — a money number is written in its own currency (2026-12-06, v1.12)
+
+**Status: a draft for Anthony to decide. Nothing in adaptbase-core changes until this is merged and the pin moves.**
+
+Six properties name US dollars in their id: `Action.cost_usd`, `CapitalProject.total_capex_usd` and `annual_opex_usd`, `Outcome.monetized_value_usd`, `FinancialInstrument.principal_amount_usd` and `annual_debt_service_usd`. A cost stated in rand, euros or Canadian dollars has no correct place in them, and Decision 58 says a figure is never converted. `FundingAllocation`, `FundingTotal` and `FundingStream` do not have the problem: each holds a number and an ISO 4217 currency beside it.
+
+What adaptbase-core's graph held on 2026-12-06:
+
+- 248 of 15,336 Actions carry `cost_usd`; 35 CapitalProjects `total_capex_usd` and 2 `annual_opex_usd`; 52 Outcomes `monetized_value_usd`; 3 FinancialInstruments `principal_amount_usd`; none `annual_debt_service_usd`.
+- Of the Actions with a cost, 81 are in the United States, 78 in Canada and 2 in Australia; the rest have no place link. So about 80 Canadian and Australian dollar figures are stored as US dollars (Windsor, Ontario's "$8M", 64 actions of Whitby).
+- The quoted passage behind 242 of the 248 shows a bare "$"; one says US dollars; five show no sign. No cost in a currency without a dollar sign was recorded at all: the extractor leaves those out.
+- The City Readiness Scorecard's direct read found Cape Town's "R3.6 M for fire break maintenance", a second model confirmed it, and it could not be staged.
+
+The options, no change first:
+
+- **A. No change.** Costs stay US dollars only. Costs in other currencies stay out of the graph, and the Canadian and Australian rows are either left mislabeled or deleted.
+- **B. Keep the names, add a currency beside each** (`cost_usd` + `cost_currency`). No rename and no data move, but a property named `_usd` would hold rand.
+- **C. A number without the suffix, plus a currency (this draft).** `cost_usd` → `cost` + `cost_currency`, and the same for the other five. It is the shape `FundingStream.max_award` / `max_award_currency` already has. It needs a data move in adaptbase-core.
+- **D. No cost property on Action or CapitalProject; a cost is a FundingAllocation or FundingTotal.** One model for all money, but one more node and edge for every cost, and Decision 59's rule that no sum mixes allocations and totals would have to cover costs too.
+
+This draft takes C, for all six properties, so that no property id names a currency:
+
+1. Each number is written in full base currency units, in the currency its source uses, never converted (Decisions 43 and 58 already say this for `amount`).
+2. Each gets a `<name>_currency` property holding the ISO 4217 code, set whenever the number is set.
+3. A bare "$" is the dollar of the document's own country: CAD in a Canadian plan, AUD in an Australian one. (`FundingAllocation.currency` does not say this today; aligning its note is left for a follow-on.)
+
+No type, relationship or vocabulary is added or removed. Built by `scripts/migrations/v1_12_from_v1_11_1.py`.
+
+What adaptbase-core would owe if this is taken (none of it is done): move the pin; register the six old keys as `deprecated` with `moved_to`; one data move for about 340 rows that renames the key and sets the currency from the document's country, leaving the currency empty where the country cannot be told; add the new pairs to `money_checks.MONEY_PROPERTIES`; point the scorecard's cost rule and read at `cost`. It should not land while an extraction round is running: a round finishes under one version.
+
+Not in this draft: converting currencies at read time (already listed under the finance follow-ons), and `Plan.total_budget_mentioned`, which stays free text.
+
 ## Decision 65 — a concept's definition is the Solution's description (2026-11-30, v1.11.1)
 
 Decision 35 made `Solution.description` the class definition and said chunk extraction does not write it. adaptbase-core's extractor was shown the property anyway, filled it with a phrase from the passage, and promotion kept the first phrase on each shared node. On 2026-11-30 only 17 of the 193 descriptions on the 271 concept nodes were fair general definitions: "Urban forest and tree canopy" described a pocket forest, and "Sea wall" and "Bioswale" carried the same list of stormwater measures. adaptbase-core now copies each concept's `definition` from this list onto its node (`sync_concept_descriptions.py`, run `d1206df3`) and no longer shows the property to the extractor.
