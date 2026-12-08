@@ -29,6 +29,7 @@ actually read on the date given, so nobody mistakes a summary for a review.
 | 6 | Climate Risk Commons | Outside data and specs | Data CC BY-NC 4.0, software AGPL-3.0 | Compare its hazard variables with our hazard list |
 | 7 | University of Miami Resilience Finance Lab knowledge graph | Peer knowledge graph | Not stated; not yet launched | Re-check at launch; read their repository's categories now |
 | 8 | Formal ontology toolchain (open-ontologies, Protégé) | Tooling | MIT (open-ontologies) | Open our OWL export in both and record what breaks |
+| 9 | HAPIE tool: what a plan's actions delivered and whether they worked | Outside framework, modeling proposals | Not stated in the report or the tool | Run its plan test by hand on Miami-Dade and Tucson |
 
 Three themes run through the list. **Finance** (1, 5, 7): how resilience money is
 classified, certified and traced to what it paid for. **Outside frameworks as crosswalks
@@ -428,6 +429,101 @@ loads, what breaks and what each tool tells us that our own check does not.
 
 *Checked 2026-11-30:* the open-ontologies README (its last quarter by summary only).
 Protégé was not tried.
+
+---
+
+## 9. HAPIE: tracking what a plan's actions delivered and whether they worked
+
+<https://preparecenter.org/resource/evaluating-the-implementation-and-effectiveness-of-heat-action-plans/>
+
+**What it is.** A 2026 study for the Red Cross Red Crescent Global Disaster Preparedness
+Center (Sobhaninia, Meerow, Keith and others; DOI 10.2458/10150.675350). It read 34 city
+heat action plans, scored 12 of them against 56 yes-or-no plan quality criteria,
+interviewed officials in those 12 places, and built the Heat Action Plan Implementation
+and Effectiveness (HAPIE) Tool: a spreadsheet with one row per plan action.
+
+**How the tool is built.** Each action is filed under one of nine strategy domains (Urban
+Greening, Urban Design, Land Use, Waste Heat, Energy, Emergency Preparedness, Public
+Health, Personal Exposure, Governance) and one of 45 subdomains. Each row then holds
+three things:
+
+- an *implementation measure*: a count that confirms the action was carried out (trees
+  planted, cooling centers open during a heat event). The tool suggests 147;
+- an *effectiveness measure*: a result with a stated *comparison basis*, meaning what the
+  figure is compared to (shaded sites against unshaded ones at the same hour; the same
+  area before and after). The tool suggests 104;
+- the *responsible agency*.
+
+The report's test of a plan: it is well structured when every action links to at least
+one implementation measure and one effectiveness measure with a comparison basis. Its
+rule for evidence: no count, however large, shows an action worked without a comparison.
+
+**Why it matters to us.** Our status fields say what stage an action is at. They do not
+say how much was delivered or whether anything changed. The study found that cities
+mostly track the first of these and almost never the second, so a tracker that keeps
+the two apart shows the gap the study describes. The 12 scored plans also give us a
+published answer to test an automated reading against (the report's Table 2-2).
+
+**What we already know.**
+- The ontology already holds most of a row: who implements (`IMPLEMENTED_BY`), the
+  timeline (`start_year`, `end_year`), the money (`FUNDS`), priority (`is_priority`), and
+  whether a result happened (`Outcome.basis`, `Indicator.value_basis`).
+- An Indicator can only hang off an Outcome (`MEASURED_BY`), and is defined as a measure
+  of effect. A delivery count has no home except `scale_quantity` on the Action to
+  Solution link, which cannot say planned or delivered, or as of when.
+- `Indicator.baseline` is free text. Nothing says what a figure is compared to.
+- `Indicator.measured_value` holds one figure, so a yearly series does not fit.
+- The effectiveness measures in the tool are the researchers' suggestions, built from
+  what each plan implied. They are not things any city reported.
+- Core holds 170 documents from the Heat Plan Database and 76 heat action plan nodes;
+  17 of those plans have extracted actions (574 actions, 36 with a status), counted on
+  2026-12-08. Two of the 12 scored plans are on hand in full: Miami-Dade County's Extreme
+  Heat Action Plan and the Tucson Heat Action Roadmap.
+
+**Proposed changes (none decided).**
+1. `Indicator.indicator_kind`: `implementation` or `effectiveness`, the report's two words.
+2. A second pair for `MEASURED_BY`, Action to Indicator, so a delivery count attaches to
+   its action without an invented Outcome.
+3. `Indicator.comparison_basis`: `none`, `before_after`, `reference_area_or_group`,
+   `modeled`, with a free-text description.
+4. `Indicator.value_observations`: dated readings in the same shape as
+   `status_observations` (Decision 40).
+5. `Indicator.reporting_frequency`, from King County's check-in form, which pairs each
+   action with a responsible party, a data source and a reporting frequency.
+   `data_source` exists already.
+6. A vocabulary crosswalk from our solution concepts to the nine domains and 45
+   subdomains, in place of a new type.
+
+**Open questions.**
+- Who tracks an action is not always who implements it. The study coded the two apart
+  (357 passages on who implements, 19 on who monitors). Is that a `role` on
+  `IMPLEMENTED_BY` or its own edge?
+- Vienna's agencies rate each measure green, yellow or red, once for implementation and
+  once for effectiveness. Is a city's own rating a kind of status observation or a new
+  property? One city is too few to decide on.
+- Does a plan need more than `monitoring_approach` and `review_cycle_years` to record
+  that it commits to monitoring, or can that be derived from its actions' indicators?
+- The indicator library is heat only. The same row works for any plan, but a library
+  for flood or coastal actions would have to come from somewhere else.
+- Neither the report nor the tool states reuse terms. Until the authors answer, the
+  library's indicator text stays out of this repo.
+
+**A rule to keep whatever is decided.** A suggested indicator is never written to the
+graph as something a city tracks. Only an indicator the city's own document states
+becomes an Indicator node.
+
+**First step.** Run the plan test by hand on Miami-Dade and Tucson from the documents
+on hand: for each action, is there a stated implementation measure, a stated
+effectiveness measure, and a comparison basis? Compare the result with the report's
+implementation and monitoring scores for the two plans (Miami 36%, Tucson 82% of 11
+criteria). That shows what proposals 1 to 3 would hold before any release is drafted.
+
+*Checked 2026-12-08:* the full report (90 pages; the methods, results on monitoring,
+chapter 4 and the recommendations read closely, the four pilot write-ups and the
+interview appendix skimmed), the tool spreadsheet (all nine sheets), and the summary
+post at heatshed.substack.com. Not read: the 56 criteria themselves (Roy et al. 2025,
+repository.arizona.edu/handle/10150/677075, which refused the request) and the four
+completed pilot tools (hdl.handle.net/10150/675350).
 
 ---
 
