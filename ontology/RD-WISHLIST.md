@@ -29,7 +29,7 @@ actually read on the date given, so nobody mistakes a summary for a review.
 | 6 | Climate Risk Commons | Outside data and specs | Data CC BY-NC 4.0, software AGPL-3.0 | Compare its hazard variables with our hazard list |
 | 7 | University of Miami Resilience Finance Lab knowledge graph | Peer knowledge graph | Not stated; not yet launched | Re-check at launch; read their repository's categories now |
 | 8 | Formal ontology toolchain (open-ontologies, Protégé) | Tooling | MIT (open-ontologies) | Open our OWL export in both and record what breaks |
-| 9 | HAPIE tool: what a plan's actions delivered and whether they worked | Outside framework, modeling proposals | Not stated in the report or the tool | Run its plan test by hand on Miami-Dade and Tucson |
+| 9 | HAPIE tool: what a plan's actions delivered and whether they worked | Outside framework, modeling proposals | Not stated in the report or the tool | Draw the Plan to Indicator link and two new properties on Miami-Dade's 22 metrics |
 
 Three themes run through the list. **Finance** (1, 5, 7): how resilience money is
 classified, certified and traced to what it paid for. **Outside frameworks as crosswalks
@@ -461,8 +461,7 @@ rule for evidence: no count, however large, shows an action worked without a com
 **Why it matters to us.** Our status fields say what stage an action is at. They do not
 say how much was delivered or whether anything changed. The study found that cities
 mostly track the first of these and almost never the second, so a tracker that keeps
-the two apart shows the gap the study describes. The 12 scored plans also give us a
-published answer to test an automated reading against (the report's Table 2-2).
+the two apart shows the gap the study describes.
 
 **What we already know.**
 - The ontology already holds most of a row: who implements (`IMPLEMENTED_BY`), the
@@ -477,13 +476,51 @@ published answer to test an automated reading against (the report's Table 2-2).
   what each plan implied. They are not things any city reported.
 - Core holds 170 documents from the Heat Plan Database and 76 heat action plan nodes;
   17 of those plans have extracted actions (574 actions, 36 with a status), counted on
-  2026-12-08. Two of the 12 scored plans are on hand in full: Miami-Dade County's Extreme
-  Heat Action Plan and the Tucson Heat Action Roadmap.
+  2026-12-08.
 
-**Proposed changes (none decided).**
+**The plan test, run by hand on two plans (2026-12-08).** Both plans were read in full,
+every action. Miami-Dade's was read from the text core holds; three pages of Tucson's
+were read from the PDF, because core's stored text lacks them.
+
+| | Miami-Dade Extreme Heat Action Plan | Tucson Heat Action Roadmap |
+|---|---|---|
+| Actions | 19 | 62 |
+| Measures the plan states | 22, listed under its three goals | none |
+| Implementation measures | 19 | 0 |
+| Effectiveness measures | 3 | 0 |
+| Effectiveness measures with a baseline | 1 (tree canopy: 20% in 2021, a 30% goal) | 0 |
+| Actions that carry a measure of their own | 0 | 0 |
+| Named lead | no; each action lists partner agencies | yes, for each of its ten strategies |
+| Reporting and update schedule | none | quarterly reports; an update every two to three years |
+| The study's implementation and monitoring score | 36% | 82% |
+
+What the test showed:
+
+- **The study's score is not an answer key for the plan test.** The two plans come out
+  in the opposite order. The score appears to reward a plan for saying how it will be
+  monitored (leads, timeframes, reporting, updates): Tucson says all of that and states
+  no measure; Miami-Dade says none of it and states 22. That reading is an inference,
+  because the 11 criteria behind the score were not read. A tracker needs both
+  readings, and neither checks the other.
+- **Measures sit on goals or on the plan, not on actions.** Miami-Dade lists its
+  metrics under each goal. Matching them to actions is the reader's judgment: on one
+  reading 12 of the 19 actions have a clear implementation measure, 4 a loose one and 3
+  none, and the six actions of one goal have no effectiveness measure at all. Tucson
+  promises to "develop metrics and indicators" and names three examples with no figures.
+- **Two of the three effectiveness measures name no comparison.** They say only
+  "reduction in" and "change in".
+- **The plan's own action numbers are lost.** The graph holds 30 Action nodes for
+  Miami-Dade's 19 actions and 61 for Tucson's 62, so "the share of actions with a
+  status" has the wrong denominator.
+- **None of Miami-Dade's 22 metrics is in the graph as an Indicator.**
+
+**Proposed changes (none decided).** The test changed item 2 and added items 7 and 8.
 1. `Indicator.indicator_kind`: `implementation` or `effectiveness`, the report's two words.
-2. A second pair for `MEASURED_BY`, Action to Indicator, so a delivery count attaches to
-   its action without an invented Outcome.
+2. Two more pairs for `MEASURED_BY`. Plan to Indicator, with the goal's own label on the
+   edge, for a measure the plan lists under a goal or for the whole plan; this is where
+   every measure in the two plans read would go. Action to Indicator, only when the
+   document itself ties the measure to that action. Either way a delivery count no
+   longer needs an invented Outcome.
 3. `Indicator.comparison_basis`: `none`, `before_after`, `reference_area_or_group`,
    `modeled`, with a free-text description.
 4. `Indicator.value_observations`: dated readings in the same shape as
@@ -493,6 +530,13 @@ published answer to test an automated reading against (the report's Table 2-2).
    `data_source` exists already.
 6. A vocabulary crosswalk from our solution concepts to the nine domains and 45
    subdomains, in place of a new type.
+7. A Plan property for where the plan's measures sit: `per_action`, `per_goal`,
+   `deferred` (the plan says it will develop them) or `none`. Miami-Dade is `per_goal`,
+   Tucson `deferred`. The study names the deferred kind as one of three common plan
+   structures.
+8. A property on Action for the plan's own number or code ("Action 7", "CH-1.9"), as
+   CapitalProject has `project_id`. With it a tracker can count against the plan's own
+   list.
 
 **Open questions.**
 - Who tracks an action is not always who implements it. The study coded the two apart
@@ -501,29 +545,31 @@ published answer to test an automated reading against (the report's Table 2-2).
 - Vienna's agencies rate each measure green, yellow or red, once for implementation and
   once for effectiveness. Is a city's own rating a kind of status observation or a new
   property? One city is too few to decide on.
-- Does a plan need more than `monitoring_approach` and `review_cycle_years` to record
-  that it commits to monitoring, or can that be derived from its actions' indicators?
+- A plan's reporting schedule ("quarterly", "an update every two to three years") does
+  not fit `review_cycle_years`, which is one whole number. Does Plan need its own
+  `reporting_frequency`, or does `monitoring_approach` as free text do?
 - The indicator library is heat only. The same row works for any plan, but a library
   for flood or coastal actions would have to come from somewhere else.
 - Neither the report nor the tool states reuse terms. Until the authors answer, the
   library's indicator text stays out of this repo.
 
-**A rule to keep whatever is decided.** A suggested indicator is never written to the
-graph as something a city tracks. Only an indicator the city's own document states
-becomes an Indicator node.
+**Rules to keep whatever is decided.**
+- A suggested indicator is never written to the graph as something a city tracks. Only
+  an indicator the city's own document states becomes an Indicator node.
+- A measure is recorded at the level the plan states it. A goal's measure is not
+  attached to that goal's actions by a reader's or a model's guess.
 
-**First step.** Run the plan test by hand on Miami-Dade and Tucson from the documents
-on hand: for each action, is there a stated implementation measure, a stated
-effectiveness measure, and a comparison basis? Compare the result with the report's
-implementation and monitoring scores for the two plans (Miami 36%, Tucson 82% of 11
-criteria). That shows what proposals 1 to 3 would hold before any release is drafted.
+**Next step.** Draw items 2, 7 and 8 as sample graphs on Miami-Dade's 22 metrics, with
+"no change" as the first option, before any release is drafted. Then read the 11
+implementation and monitoring criteria, to see whether they are worth holding as a
+second, separate reading of a plan.
 
 *Checked 2026-12-08:* the full report (90 pages; the methods, results on monitoring,
 chapter 4 and the recommendations read closely, the four pilot write-ups and the
-interview appendix skimmed), the tool spreadsheet (all nine sheets), and the summary
-post at heatshed.substack.com. Not read: the 56 criteria themselves (Roy et al. 2025,
-repository.arizona.edu/handle/10150/677075, which refused the request) and the four
-completed pilot tools (hdl.handle.net/10150/675350).
+interview appendix skimmed), the tool spreadsheet (all nine sheets), the summary post
+at heatshed.substack.com, and both test plans in full. Not read: the 56 criteria
+themselves (Roy et al. 2025, repository.arizona.edu/handle/10150/677075, which refused
+the request) and the four completed pilot tools (hdl.handle.net/10150/675350).
 
 ---
 
