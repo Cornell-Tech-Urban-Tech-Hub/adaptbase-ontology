@@ -29,7 +29,7 @@ actually read on the date given, so nobody mistakes a summary for a review.
 | 6 | Climate Risk Commons | Outside data and specs | Data CC BY-NC 4.0, software AGPL-3.0 | Compare its hazard variables with our hazard list |
 | 7 | University of Miami Resilience Finance Lab knowledge graph | Peer knowledge graph | Not stated; not yet launched | Re-check at launch; read their repository's categories now |
 | 8 | Formal ontology toolchain (open-ontologies, Protégé) | Tooling | MIT (open-ontologies) | Open our OWL export in both and record what breaks |
-| 9 | HAPIE tool: what a plan's actions delivered and whether they worked | Outside framework, modeling proposals | Not stated in the report or the tool | Draw the Plan to Indicator link and two new properties on Miami-Dade's 22 metrics |
+| 9 | HAPIE tool: what a plan's actions delivered and whether they worked | Outside framework, modeling proposals | Not stated in the report or the tool | Choices on the sample-graph page (drawn 2026-12-12) |
 
 Three themes run through the list. **Finance** (1, 5, 7): how resilience money is
 classified, certified and traced to what it paid for. **Outside frameworks as crosswalks
@@ -491,7 +491,7 @@ were read from the PDF, because core's stored text lacks them.
 | Effectiveness measures with a baseline | 1 (tree canopy: 20% in 2021, a 30% goal) | 0 |
 | Actions that carry a measure of their own | 0 | 0 |
 | Named lead | no; each action lists partner agencies | yes, for each of its ten strategies |
-| Reporting and update schedule | none | quarterly reports; an update every two to three years |
+| Reporting and update schedule | an update "in 3 years or around the end of 2025"; no reporting schedule | quarterly reports; an update every two to three years |
 | The study's implementation and monitoring score | 36% | 82% |
 
 What the test showed:
@@ -499,7 +499,8 @@ What the test showed:
 - **The study's score is not an answer key for the plan test.** The two plans come out
   in the opposite order. The score appears to reward a plan for saying how it will be
   monitored (leads, timeframes, reporting, updates): Tucson says all of that and states
-  no measure; Miami-Dade says none of it and states 22. That reading is an inference,
+  no measure; Miami-Dade gives timelines and an update date, names no lead or reporting,
+  and states 22. That reading is an inference,
   because the 11 criteria behind the score were not read. A tracker needs both
   readings, and neither checks the other.
 - **Measures sit on goals or on the plan, not on actions.** Miami-Dade lists its
@@ -559,8 +560,18 @@ What the test showed:
 - A measure is recorded at the level the plan states it. A goal's measure is not
   attached to that goal's actions by a reader's or a model's guess.
 
-**Next step.** Draw items 2, 7 and 8 as sample graphs on Miami-Dade's 22 metrics, with
-"no change" as the first option, before any release is drafted. Then read the 11
+**Sample graphs (2026-12-12).** Items 1 to 3, 7 and 8 are drawn on Miami-Dade's 22
+metrics as four choices, "no change" first, on a private review page:
+<https://claude.ai/artifact/FeH8KpvDzCyPKnMvkVoSSs> (source
+`_planning/doing/PLAN-MEASURES-OPTIONS.html` in adaptbase-core). The recommendation:
+one release with the Plan to Indicator pair (goal wording in `local_label`),
+`indicator_kind` and `comparison_basis`, and the plan's own action number on Action;
+item 7 handled with no change, by filling `monitoring_approach` and
+`review_cycle_years` and reading placement off the new links. Item 2's Action to
+Indicator pair waits until a plan we hold needs it. The drawing also found that 4 of
+the 30 Action nodes on the Miami-Dade plan were read from two other documents.
+
+**Next step.** Anthony's choices on that page. Then read the 11
 implementation and monitoring criteria, to see whether they are worth holding as a
 second, separate reading of a plan.
 
