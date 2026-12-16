@@ -500,8 +500,9 @@ What the test showed:
   in the opposite order. The score appears to reward a plan for saying how it will be
   monitored (leads, timeframes, reporting, updates): Tucson says all of that and states
   no measure; Miami-Dade gives timelines and an update date, names no lead or reporting,
-  and states 22. That reading is an inference,
-  because the 11 criteria behind the score were not read. A tracker needs both
+  and states 22. The method's 2024 paper supports
+  that reading: the principle covers "characteristics that make it likely actions are
+  executed and tracked". The 11 criteria themselves were not read. A tracker needs both
   readings, and neither checks the other.
 - **Measures sit on goals or on the plan, not on actions.** Miami-Dade lists its
   metrics under each goal. Matching them to actions is the reader's judgment: on one
@@ -569,7 +570,10 @@ one release with the Plan to Indicator pair (goal wording in `local_label`),
 item 7 handled with no change, by filling `monitoring_approach` and
 `review_cycle_years` and reading placement off the new links. Item 2's Action to
 Indicator pair waits until a plan we hold needs it. The drawing also found that 4 of
-the 30 Action nodes on the Miami-Dade plan were read from two other documents.
+the 30 Action nodes on the Miami-Dade plan were read from two other documents. Checked
+on 2026-12-15: both passages describe this plan, so its links to the four are right and
+the nodes restate actions it already has. Each is also credited to the plan that only
+describes it.
 
 **Next step.** Anthony's choices on that page. Then read the 11
 implementation and monitoring criteria, to see whether they are worth holding as a
@@ -580,7 +584,10 @@ chapter 4 and the recommendations read closely, the four pilot write-ups and the
 interview appendix skimmed), the tool spreadsheet (all nine sheets), the summary post
 at heatshed.substack.com, and both test plans in full. Not read: the 56 criteria
 themselves (Roy et al. 2025, repository.arizona.edu/handle/10150/677075, which refused
-the request) and the four completed pilot tools (hdl.handle.net/10150/675350).
+the request) and the four completed pilot tools (hdl.handle.net/10150/675350). On
+2026-12-15 the list was traced to Table A1 in the supplement of the method's paper
+(Meerow, Keith, Roy and Trego 2024, DOI 10.1088/1748-9326/ad5d05); the paper was
+searched for the criteria and does not list them, and the supplement is still unread.
 
 ---
 
