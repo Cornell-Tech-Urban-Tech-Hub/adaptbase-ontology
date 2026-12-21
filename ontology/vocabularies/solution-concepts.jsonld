@@ -245,7 +245,7 @@
         "reclaimed water",
         "non-potable reuse"
       ],
-      "definition": "Treating wastewater or greywater for reuse in place of fresh supply.",
+      "definition": "Treating wastewater or graywater for reuse in place of fresh supply.",
       "category_id": "water",
       "subcategory_id": "wastewater_reclamation_and_grey_water_recycling",
       "ipcc_action_types": [
@@ -488,12 +488,13 @@
     },
     {
       "id": "hydrological_modelling",
-      "name": "Hydrological and flood modelling",
+      "name": "Hydrological and flood modeling",
       "aliases": [
         "flood modelling",
         "hydraulic modelling",
         "flood mapping",
-        "sea level rise modelling"
+        "sea level rise modelling",
+        "Hydrological and flood modelling"
       ],
       "definition": "Models that estimate where and how deep water goes under storms, tides and sea-level rise.",
       "category_id": "water",
@@ -1589,14 +1590,15 @@
     },
     {
       "id": "cooling_centre",
-      "name": "Cooling centre",
+      "name": "Cooling center",
       "aliases": [
         "cooling centers",
         "cooling centres",
         "cool spots",
         "cooling rooms",
         "splash pads",
-        "water parks"
+        "water parks",
+        "Cooling centre"
       ],
       "definition": "A public facility opened during heat for people to cool down.",
       "category_id": "health",
@@ -1668,12 +1670,13 @@
     },
     {
       "id": "heat_health_programme",
-      "name": "Heat health programme",
+      "name": "Heat health program",
       "aliases": [
         "heat action plan",
         "heat wave response",
         "heat health warning system",
-        "check-in programme"
+        "check-in programme",
+        "Heat health programme"
       ],
       "definition": "Coordinated public-health response to extreme heat, including outreach and warnings.",
       "category_id": "health",
@@ -3235,15 +3238,15 @@
     },
     {
       "id": "climate_risk_modelling",
-      "name": "Climate risk modelling",
+      "name": "Climate risk modeling",
       "aliases": [
-        "Climate risk modeling",
         "Climate risk analytics",
         "Predictive risk analytics",
         "Probabilistic risk simulation",
         "Multi-hazard risk analytics",
         "AI-based multi-hazard risk analytics",
-        "Uncertainty-based risk modelling"
+        "Uncertainty-based risk modelling",
+        "Climate risk modelling"
       ],
       "definition": "Data-driven analytics that combine hazard, exposure and vulnerability information to quantify, simulate and forecast risk across one or more hazards.",
       "category_id": "planning_and_monitoring",
@@ -3676,10 +3679,11 @@
     },
     {
       "id": "neighbourhood_mutual_aid_network",
-      "name": "Neighbourhood mutual aid network",
+      "name": "Neighborhood mutual aid network",
       "aliases": [
         "Community care network",
-        "Community mutual aid network"
+        "Community mutual aid network",
+        "Neighbourhood mutual aid network"
       ],
       "definition": "Resident-led networks of neighbors who check on, care for and share resources with one another before, during and after hazard events.",
       "category_id": "communication_and_community",
@@ -3720,9 +3724,10 @@
     },
     {
       "id": "decentralised_wastewater_treatment",
-      "name": "Decentralised wastewater treatment",
+      "name": "Decentralized wastewater treatment",
       "aliases": [
-        "Decentralised sanitation"
+        "Decentralised sanitation",
+        "Decentralised wastewater treatment"
       ],
       "definition": "On-site or small-scale systems that treat or safely contain wastewater for a household, building or neighborhood instead of relying on a central sewer network and plant.",
       "category_id": "water",
@@ -4257,8 +4262,10 @@
     },
     {
       "id": "community_health_worker_programme",
-      "name": "Community health worker programme",
-      "aliases": [],
+      "name": "Community health worker program",
+      "aliases": [
+        "Community health worker programme"
+      ],
       "definition": "Trained local health workers who conduct outreach, check on vulnerable residents and link them to care during climate-related health threats.",
       "category_id": "health",
       "subcategory_id": "heat_action_planning",
@@ -4734,9 +4741,10 @@
     },
     {
       "id": "warming_centre",
-      "name": "Warming centre",
+      "name": "Warming center",
       "aliases": [
-        "Warming shelter"
+        "Warming shelter",
+        "Warming centre"
       ],
       "definition": "A public facility opened during extreme cold for people to warm up and shelter.",
       "category_id": "health",
@@ -4947,8 +4955,10 @@
     },
     {
       "id": "cold_weather_emergency_response_programme",
-      "name": "Cold weather emergency response programme",
-      "aliases": [],
+      "name": "Cold weather emergency response program",
+      "aliases": [
+        "Cold weather emergency response programme"
+      ],
       "definition": "Coordinated response to extreme cold events, including outreach to vulnerable people, warnings and activation of shelter.",
       "category_id": "health",
       "subcategory_id": "emergency_response_equipment,_mobile_units,_shelte",
@@ -4986,8 +4996,10 @@
     },
     {
       "id": "community_volunteer_programme",
-      "name": "Community volunteer programme",
-      "aliases": [],
+      "name": "Community volunteer program",
+      "aliases": [
+        "Community volunteer programme"
+      ],
       "definition": "Recruiting, organizing and supporting resident volunteers who assist with preparedness, response and recovery tasks.",
       "category_id": "communication_and_community",
       "subcategory_id": "first_responder_and_public_safety_tech",
@@ -5587,8 +5599,10 @@
     },
     {
       "id": "indoor_moisture_and_mould_control",
-      "name": "Indoor moisture and mould control",
-      "aliases": [],
+      "name": "Indoor moisture and mold control",
+      "aliases": [
+        "Indoor moisture and mould control"
+      ],
       "definition": "Ventilation, dehumidification and remediation measures that prevent damp and mold in buildings affected by flooding, humidity or heat.",
       "category_id": "buildings",
       "subcategory_id": "ventilation,_passive_cooling_and_air_filtration",
@@ -5931,8 +5945,10 @@
     },
     {
       "id": "social_cohesion_programme",
-      "name": "Social cohesion programme",
-      "aliases": [],
+      "name": "Social cohesion program",
+      "aliases": [
+        "Social cohesion programme"
+      ],
       "definition": "Activities that strengthen neighborly ties and local networks so communities support each other during hazard events.",
       "category_id": "communication_and_community",
       "subcategory_id": "community_based_adaptation_cba",
@@ -6124,8 +6140,10 @@
     },
     {
       "id": "urban_microclimate_modelling",
-      "name": "Urban microclimate modelling",
-      "aliases": [],
+      "name": "Urban microclimate modeling",
+      "aliases": [
+        "Urban microclimate modelling"
+      ],
       "definition": "Simulating street- and district-scale temperature, wind and radiation to test how design and greening options change local heat conditions.",
       "category_id": "planning_and_monitoring",
       "subcategory_id": "urban_heat_island_mapping_and_planning",

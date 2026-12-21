@@ -1,10 +1,21 @@
 # Ontology Design Decisions Log
 
 **Project:** AdaptBase ontology  
-**Version:** 1.11.1  
-**Last Updated:** 2026-11-30
+**Version:** 1.11.2  
+**Last Updated:** 2026-12-21
 
 ---
+
+## Decision 66 — concept names in American spelling (2026-12-21, v1.11.2)
+
+Decision 65 moved the definitions to American English and left the names: "Concept names and ids keep their spelling here; renaming them is a separate change." This is that change. A concept's `name` is the canonical name of its Solution node in adaptbase-core, so it is public text: the heading of a solution's page and the label in every list of solutions. Anthony asked for the rename on 2026-12-21.
+
+1. **13 names change.** Heat health program, Cooling center, Warming center, Community volunteer program, Community health worker program, Cold weather emergency response program, Social cohesion program, Hydrological and flood modeling, Climate risk modeling, Urban microclimate modeling, Neighborhood mutual aid network, Indoor moisture and mold control, Decentralized wastewater treatment.
+2. **Each old name becomes an alias** of the same concept, so a document written in British spelling still resolves to it. Aliases already in British spelling stay for the same reason.
+3. **Ids keep their spelling** (`cooling_centre`, `heat_health_programme`, …). An id is an identifier that consuming stores hold on their nodes; changing one would be a data migration with nothing to show for it.
+4. **One definition word**: `water_recycling` says "graywater".
+
+No type, property, edge or concept is added or removed.
 
 ## Decision 65 — a concept's definition is the Solution's description (2026-11-30, v1.11.1)
 
