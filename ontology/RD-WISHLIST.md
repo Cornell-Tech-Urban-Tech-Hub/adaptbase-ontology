@@ -500,10 +500,9 @@ What the test showed:
   in the opposite order. The score appears to reward a plan for saying how it will be
   monitored (leads, timeframes, reporting, updates): Tucson says all of that and states
   no measure; Miami-Dade gives timelines and an update date, names no lead or reporting,
-  and states 22. The method's 2024 paper supports
-  that reading: the principle covers "characteristics that make it likely actions are
-  executed and tracked". The 11 criteria themselves were not read. A tracker needs both
-  readings, and neither checks the other.
+  and states 22. The 11 criteria, listed
+  below, bear that out: stating measures can count toward one of them at most. A tracker
+  needs both readings, and neither checks the other.
 - **Measures sit on goals or on the plan, not on actions.** Miami-Dade lists its
   metrics under each goal. Matching them to actions is the reader's judgment: on one
   reading 12 of the 19 actions have a clear implementation measure, 4 a loose one and 3
@@ -515,6 +514,40 @@ What the test showed:
   Miami-Dade's 19 actions and 61 for Tucson's 62, so "the share of actions with a
   status" has the wrong denominator.
 - **None of Miami-Dade's 22 metrics is in the graph as an Indicator.**
+
+**The 11 implementation and monitoring criteria (read 2026-12-22).** Each is yes or no.
+The study's scores fit whole counts: 36% is 4 of 11, 82% is 9 of 11. It does not publish
+which ones each plan met in anything we read. "In the plan" below is our own reading.
+
+| Criterion, in our words | Miami-Dade | Tucson | Where the ontology holds it |
+|---|---|---|---|
+| Actions tied to goals or issues | yes | yes | `ADDRESSES`, `SETS`, `PURSUES` |
+| Mostly binding wording ("shall") | not judged | not judged | nowhere |
+| Some actions ranked above others | none found | not judged | `is_priority` |
+| A timetable for each action | yes, all 19 | yes | `start_year`, `end_year` |
+| Who is responsible for actions | partner agencies only | yes | `IMPLEMENTED_BY`, `PARTICIPATES_IN` |
+| Funding sources | for some actions | yes, by type | `FUNDS` |
+| Heat-specific funding | not judged | not judged | derived from `FUNDS` |
+| A process for evaluating the plan | measures, no process | yes | `monitoring_approach` |
+| Regular progress reports required | no | yes, quarterly | `monitoring_approach` |
+| Who monitors the plan | no | an implementation team | `monitoring_approach` |
+| A method or date for updates | yes, about 2025 | yes, every 2 to 3 years | `review_cycle_years`, in part |
+
+What the criteria add:
+
+- **No new property is needed for a second reading.** All but the wording criterion have
+  a home already, though three share one free-text field. The gap is filling them: of the
+  534 plans in core with extracted actions, 31 have a `monitoring_approach` and 19 a
+  `review_cycle_years`.
+- **Extraction missed what the plan prints under every action.** Miami-Dade gives a
+  "Timeline" and "Partner agencies" line for all 19 actions. In core, 3 of its 30 Action
+  nodes have a year, none taken from those lines as far as the values show, and 5 have a
+  linked implementer or partner. Across core, 1,047 of 9,960 plan actions have a start
+  or end year and 2,543 an implementer or partner; how many of the rest state one in
+  their document has not been measured.
+- **A relative timeline has no clean home.** "0-3 years" is a range counted from
+  adoption, and `start_year` and `end_year` are calendar years. Converting it is a
+  reading, not a fact the plan states.
 
 **Proposed changes (none decided).** The test changed item 2 and added items 7 and 8.
 1. `Indicator.indicator_kind`: `implementation` or `effectiveness`, the report's two words.
@@ -575,19 +608,18 @@ on 2026-12-15: both passages describe this plan, so its links to the four are ri
 the nodes restate actions it already has. Each is also credited to the plan that only
 describes it.
 
-**Next step.** Anthony's choices on that page. Then read the 11
-implementation and monitoring criteria, to see whether they are worth holding as a
-second, separate reading of a plan.
+**Next step.** Anthony's choices on that page. Separately, and with no ontology change:
+find out why the "Timeline" and "Partner agencies" lines did not reach the Action nodes.
 
 *Checked 2026-12-08:* the full report (90 pages; the methods, results on monitoring,
 chapter 4 and the recommendations read closely, the four pilot write-ups and the
 interview appendix skimmed), the tool spreadsheet (all nine sheets), the summary post
-at heatshed.substack.com, and both test plans in full. Not read: the 56 criteria
-themselves (Roy et al. 2025, repository.arizona.edu/handle/10150/677075, which refused
-the request) and the four completed pilot tools (hdl.handle.net/10150/675350). On
-2026-12-15 the list was traced to Table A1 in the supplement of the method's paper
-(Meerow, Keith, Roy and Trego 2024, DOI 10.1088/1748-9326/ad5d05); the paper was
-searched for the criteria and does not list them, and the supplement is still unread.
+at heatshed.substack.com, and both test plans in full. The 56 criteria were read
+on 2026-12-22 in Table A1 of the supplement to the method's paper (Meerow, Keith, Roy and
+Trego 2024, DOI 10.1088/1748-9326/ad5d05); the study cites a later guide (Roy et al.
+2025, repository.arizona.edu/handle/10150/677075), which refused the request, so its
+wording may differ. Also not read: the four completed pilot tools
+(hdl.handle.net/10150/675350).
 
 ---
 
