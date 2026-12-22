@@ -14,10 +14,16 @@ analyze how cities respond to climate hazards.
 This is the running inbox for things to address in upcoming cycles. We populate it as
 issues come up; items here are the next things we work on.
 
+Ideas that still need research (outside taxonomies to compare against, modeling test
+cases, tooling to try) are kept apart in [`ontology/RD-WISHLIST.md`](ontology/RD-WISHLIST.md).
+Nothing there is a commitment; an idea moves into the list below when it becomes a
+concrete change.
+
 - **Re-review the Solution concept list after the full extraction.** `vocabularies/solution-concepts.json`
-  (101 concepts) was reviewed on 2026-10-06 on the rule "if we can't classify it more
-  narrowly, we shouldn't record it" (Decision 35). It is provisional: once every plan in the
-  corpus has been extracted, review it again against what plans actually prescribe (proposed
+  (101 concepts then; 271 since v1.4) was reviewed on 2026-10-06 on the rule "if we can't
+  classify it more narrowly, we shouldn't record it" (Decision 35). It is provisional: once
+  every English-language plan in the corpus has been extracted (about 1,000 cities; Anthony's
+  own to-do, restated 2026-11-30), review it again against what plans actually prescribe (proposed
   concepts, Solutions with no `concept_id`, the dropped umbrellas, the 22 unmapped CDP labels)
   and revise it in one versioned pass.
 - **Outcome follow-ons** (Decisions 63 and 64): where a figure quoted from studies for a kind
